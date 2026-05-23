@@ -88,11 +88,12 @@ function SetLobbyDataForNUI(inputLobbyData)
         end
 
         table.sort(uiPlayers, function(lhs, rhs)
-            return lhs.joinOrder < rhs.joinOrder
+            return (tonumber(lhs.joinOrder) or 0) < (tonumber(rhs.joinOrder) or 0)
         end)
         lobbyData.players = uiPlayers
 
-        lobbyData.wagerExists = lobbyData.wagerValue and lobbyData.wagerValue > 0
+        local wagerNum = tonumber(lobbyData.wagerValue)
+        lobbyData.wagerExists = wagerNum ~= nil and wagerNum > 0
     end
 
     SendReactMessage("setPendingLobbyData", lobbyData)
